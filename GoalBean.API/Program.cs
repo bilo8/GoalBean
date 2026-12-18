@@ -2,6 +2,7 @@ using GoalBean.DAL.Data;
 using GoalBean.DAL.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using GoalBean.API.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,6 +40,21 @@ builder.Services.AddIdentity<AppUser, IdentityRole<int>>(options =>
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
+
+if (args.Contains("--seed-identity"))
+{
+    if (!app.Environment.IsDevelopment())
+        throw new InvalidOperationException(
+            "Development seeding is disabled outside Development.");
+
+    using var scope = app.Services.CreateScope();
+
+    await IdentitySeeder.SeedAsync(
+        scope.ServiceProvider,
+        app.Configuration);
+
+    return;
+}
 
 app.UseHttpsRedirection();
 
