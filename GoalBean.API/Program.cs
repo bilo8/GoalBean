@@ -2,11 +2,23 @@ using GoalBean.DAL.Data;
 using GoalBean.DAL.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using GoalBean.API.Infrastructure;
+using GoalBean.DAL.Repositories.Authentication;
+using GoalBean.BLL.Interfaces.Authentication;
+using GoalBean.BLL.Services.Authentication;
+using Microsoft.AspNetCore.Mvc;
+using Scalar.AspNetCore;
+using GoalBean.DAL.Repositories.Users;
+using GoalBean.BLL.Interfaces.Users;
+using GoalBean.BLL.Services.Users;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Controllers
-builder.Services.AddControllers();
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+});
 
 // SQL Server
 var connectionString = builder.Configuration
@@ -38,7 +50,47 @@ builder.Services.AddIdentity<AppUser, IdentityRole<int>>(options =>
 // Authorization
 builder.Services.AddAuthorization();
 
+
+builder.Services.AddScoped<
+    IAuthenticationRepository,
+    AuthenticationRepository>();
+
+builder.Services.AddScoped<
+    IAuthenticationService,
+    AuthenticationService>();
+
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IUserService, UserService>();
+
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "X-CSRF-TOKEN";
+});
+
+builder.Services.AddOpenApi();
+
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.MapScalarApiReference();
+}
+
+if (args.Contains("--seed-identity"))
+{
+    if (!app.Environment.IsDevelopment())
+        throw new InvalidOperationException(
+            "Development seeding is disabled outside Development.");
+
+    using var scope = app.Services.CreateScope();
+
+    await IdentitySeeder.SeedAsync(
+        scope.ServiceProvider,
+        app.Configuration);
+
+    return;
+}
 
 app.UseHttpsRedirection();
 
