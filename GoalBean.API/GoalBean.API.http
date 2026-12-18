@@ -1,0 +1,11 @@
+@GoalBean.API_HostAddress = http://localhost:5007
+
+GET {{GoalBean.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{GoalBean.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="GoalBean.API/GoalBean.API.csproj" />
+  <Project Path="GoalBean.BLL/GoalBean.BLL.csproj" />
+  <Project Path="GoalBean.DAL/GoalBean.DAL.csproj" />
+</Solution>
