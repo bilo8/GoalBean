@@ -107,6 +107,7 @@ namespace GoalBean.BLL.Services.Orders
                     order.OrderItems.Add(new OrderItem
                     {
                         ProductId = product.ProductId,
+                        ProductNameSnapshot = product.Name,
                         Quantity = dto.Quantity,
                         UnitPriceUSD = product.PriceUSD
                     });
@@ -249,7 +250,7 @@ namespace GoalBean.BLL.Services.Orders
                     {
                         OrderItemId = i.OrderItemId,
                         ProductId = i.ProductId,
-                        ProductName = i.Product.Name,
+                        ProductName = i.ProductNameSnapshot,
                         Quantity = i.Quantity,
                         UnitPriceUSD = i.UnitPriceUSD
                     }).ToList()
