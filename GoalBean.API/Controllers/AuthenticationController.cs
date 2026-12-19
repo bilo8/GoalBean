@@ -40,7 +40,7 @@ namespace GoalBean.API.Controllers
             {
                 return Unauthorized(new
                 {
-                    message = "Invalid email or password."
+                    message = "Invalid username or password."
                 });
             }
 

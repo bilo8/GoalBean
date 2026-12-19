@@ -6,7 +6,7 @@ namespace GoalBean.DAL.Repositories.Authentication
 {
     public interface IAuthenticationRepository
     {
-        Task<AppUser?> FindByEmailAsync(string email);
+        Task<AppUser?> FindByUsernameAsync(string username);
 
         Task<AppUser?> GetUserAsync(ClaimsPrincipal principal);
 
