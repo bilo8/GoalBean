@@ -18,9 +18,9 @@ namespace GoalBean.DAL.Repositories.Authentication
             _signInManager = signInManager;
         }
 
-        public async Task<AppUser?> FindByEmailAsync(string email)
+        public async Task<AppUser?> FindByUsernameAsync(string username)
         {
-            return await _userManager.FindByEmailAsync(email);
+            return await _userManager.FindByNameAsync(username);
         }
 
         public async Task<AppUser?> GetUserAsync(

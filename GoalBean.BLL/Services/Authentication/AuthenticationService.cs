@@ -22,14 +22,14 @@ namespace GoalBean.BLL.Services.Authentication
         public async Task<AuthUserDto?> LoginAsync(
             LoginDto dto)
         {
-            if (string.IsNullOrWhiteSpace(dto.Email) ||
+            if (string.IsNullOrWhiteSpace(dto.Username) ||
                 string.IsNullOrWhiteSpace(dto.Password))
             {
                 return null;
             }
 
             var user = await _authenticationRepository
-                .FindByEmailAsync(dto.Email.Trim());
+                .FindByUsernameAsync(dto.Username.Trim());
 
             if (user == null || !user.IsActive)
                 return null;
@@ -76,7 +76,7 @@ namespace GoalBean.BLL.Services.Authentication
             {
                 Id = user.Id,
                 FullName = user.FullName,
-                Email = user.Email ?? string.Empty,
+                Username = user.UserName ?? string.Empty,
                 Roles = roles
             };
         }

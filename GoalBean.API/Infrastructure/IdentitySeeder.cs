@@ -28,14 +28,14 @@ namespace GoalBean.API.Infrastructure
                 }
             }
 
-            var email = configuration["SeedAdmin:Email"];
+            var username = configuration["SeedAdmin:Username"];
             var password = configuration["SeedAdmin:Password"];
 
-            if (string.IsNullOrWhiteSpace(email))
+            if (string.IsNullOrWhiteSpace(username))
                 throw new InvalidOperationException(
-                    "SeedAdmin:Email is missing.");
+                    "SeedAdmin:Username is missing.");
 
-            var admin = await userManager.FindByEmailAsync(email);
+            var admin = await userManager.FindByNameAsync(username);
 
             if (admin != null)
             {
@@ -53,8 +53,7 @@ namespace GoalBean.API.Infrastructure
             admin = new AppUser
             {
                 FullName = "Goal Bean Admin",
-                UserName = email,
-                Email = email,
+                UserName = username,
                 IsActive = true
             };
 

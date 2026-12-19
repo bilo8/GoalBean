@@ -11,6 +11,11 @@ using Scalar.AspNetCore;
 using GoalBean.DAL.Repositories.Users;
 using GoalBean.BLL.Interfaces.Users;
 using GoalBean.BLL.Services.Users;
+using GoalBean.API.Infrastructure;
+using GoalBean.DAL.Data;
+using GoalBean.DAL.Repositories.Categories;
+using GoalBean.BLL.Interfaces.Categories;
+using GoalBean.BLL.Services.Categories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,7 +43,7 @@ builder.Services.AddIdentity<AppUser, IdentityRole<int>>(options =>
     options.Password.RequireNonAlphanumeric = true;
     options.Password.RequiredLength = 8;
 
-    options.User.RequireUniqueEmail = true;
+    options.User.RequireUniqueEmail = false;
 
     options.Lockout.MaxFailedAccessAttempts = 5;
     options.Lockout.DefaultLockoutTimeSpan =
@@ -59,6 +64,12 @@ builder.Services.AddScoped<
     IAuthenticationService,
     AuthenticationService>();
 
+builder.Services.AddScoped<
+    ICategoryRepository, CategoryRepository>();
+
+builder.Services.AddScoped<
+    ICategoryService, CategoryService>();
+
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
 
@@ -69,7 +80,24 @@ builder.Services.AddAntiforgery(options =>
 
 builder.Services.AddOpenApi();
 
+
 var app = builder.Build();
+
+if (args.Contains("--seed-menu"))
+{
+    if (!app.Environment.IsDevelopment())
+        throw new InvalidOperationException(
+            "Menu seeding is disabled outside Development.");
+
+    using var scope = app.Services.CreateScope();
+
+    var context = scope.ServiceProvider
+        .GetRequiredService<AppDbContext>();
+
+    await MenuSeeder.SeedAsync(context);
+
+    return;
+}
 
 if (app.Environment.IsDevelopment())
 {

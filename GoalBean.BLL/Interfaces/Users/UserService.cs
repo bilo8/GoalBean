@@ -18,20 +18,19 @@ namespace GoalBean.BLL.Services.Users
             CreateWaiterDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.FullName) ||
-                string.IsNullOrWhiteSpace(dto.Email) ||
+                string.IsNullOrWhiteSpace(dto.Username) ||
                 string.IsNullOrWhiteSpace(dto.Password))
             {
                 return new CreateWaiterResult(
                     null, new[] { "All fields are required." });
             }
 
-            var email = dto.Email.Trim();
+            var email = dto.Username.Trim();
 
             var user = new AppUser
             {
                 FullName = dto.FullName.Trim(),
-                Email = email,
-                UserName = email,
+                UserName = dto.Username.Trim(),
                 IsActive = true
             };
 
@@ -57,7 +56,7 @@ namespace GoalBean.BLL.Services.Users
             {
                 Id = createdUser.Id,
                 FullName = createdUser.FullName,
-                Email = createdUser.Email ?? string.Empty
+                Username = createdUser.UserName ?? string.Empty
             };
 
             return new CreateWaiterResult(
