@@ -19,6 +19,9 @@ using GoalBean.BLL.Services.Categories;
 using GoalBean.DAL.Repositories.Products;
 using GoalBean.BLL.Interfaces.Products;
 using GoalBean.BLL.Services.Products;
+using GoalBean.DAL.Repositories.CafeTables;
+using GoalBean.BLL.Interfaces.CafeTables;
+using GoalBean.BLL.Services.CafeTables;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -81,6 +84,12 @@ builder.Services.AddScoped<
 
 builder.Services.AddScoped<
     IProductService, ProductService>();
+
+builder.Services.AddScoped<
+    ICafeTableRepository, CafeTableRepository>();
+
+builder.Services.AddScoped<
+    ICafeTableService, CafeTableService>();
 
 builder.Services.AddAntiforgery(options =>
 {
