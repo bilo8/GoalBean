@@ -11,6 +11,8 @@ using Scalar.AspNetCore;
 using GoalBean.DAL.Repositories.Users;
 using GoalBean.BLL.Interfaces.Users;
 using GoalBean.BLL.Services.Users;
+using GoalBean.API.Infrastructure;
+using GoalBean.DAL.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -70,6 +72,22 @@ builder.Services.AddAntiforgery(options =>
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+if (args.Contains("--seed-menu"))
+{
+    if (!app.Environment.IsDevelopment())
+        throw new InvalidOperationException(
+            "Menu seeding is disabled outside Development.");
+
+    using var scope = app.Services.CreateScope();
+
+    var context = scope.ServiceProvider
+        .GetRequiredService<AppDbContext>();
+
+    await MenuSeeder.SeedAsync(context);
+
+    return;
+}
 
 if (app.Environment.IsDevelopment())
 {
