@@ -13,6 +13,9 @@ using GoalBean.BLL.Interfaces.Users;
 using GoalBean.BLL.Services.Users;
 using GoalBean.API.Infrastructure;
 using GoalBean.DAL.Data;
+using GoalBean.DAL.Repositories.Categories;
+using GoalBean.BLL.Interfaces.Categories;
+using GoalBean.BLL.Services.Categories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -61,6 +64,12 @@ builder.Services.AddScoped<
     IAuthenticationService,
     AuthenticationService>();
 
+builder.Services.AddScoped<
+    ICategoryRepository, CategoryRepository>();
+
+builder.Services.AddScoped<
+    ICategoryService, CategoryService>();
+
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
 
@@ -70,6 +79,7 @@ builder.Services.AddAntiforgery(options =>
 });
 
 builder.Services.AddOpenApi();
+
 
 var app = builder.Build();
 
