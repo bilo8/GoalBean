@@ -16,6 +16,9 @@ using GoalBean.DAL.Data;
 using GoalBean.DAL.Repositories.Categories;
 using GoalBean.BLL.Interfaces.Categories;
 using GoalBean.BLL.Services.Categories;
+using GoalBean.DAL.Repositories.Products;
+using GoalBean.BLL.Interfaces.Products;
+using GoalBean.BLL.Services.Products;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -72,6 +75,12 @@ builder.Services.AddScoped<
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
+
+builder.Services.AddScoped<
+    IProductRepository, ProductRepository>();
+
+builder.Services.AddScoped<
+    IProductService, ProductService>();
 
 builder.Services.AddAntiforgery(options =>
 {
