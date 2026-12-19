@@ -29,6 +29,9 @@ using GoalBean.DAL.Repositories.Orders;
 using GoalBean.DAL.Repositories.Payments;
 using GoalBean.BLL.Interfaces.Payments;
 using GoalBean.BLL.Services.Payments;
+using GoalBean.DAL.Repositories.Settings;
+using GoalBean.BLL.Interfaces.CafeSettings;
+using GoalBean.BLL.Services.CafeSettings;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -107,6 +110,12 @@ builder.Services.AddScoped<
 
 builder.Services.AddScoped<
     IPaymentService, PaymentService>();
+
+builder.Services.AddScoped<
+    ICafeSettingsRepository, CafeSettingsRepository>();
+
+builder.Services.AddScoped<
+    ICafeSettingsService, CafeSettingsService>();
 
 builder.Services.AddAntiforgery(options =>
 {
