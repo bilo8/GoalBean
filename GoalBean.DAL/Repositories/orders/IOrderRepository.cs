@@ -1,4 +1,5 @@
 ﻿using GoalBean.DAL.Models;
+using CafeSettingsEntity = GoalBean.DAL.Models.CafeSettings;
 
 namespace GoalBean.DAL.Repositories.Orders
 {
@@ -11,7 +12,7 @@ namespace GoalBean.DAL.Repositories.Orders
         Task<bool> HasOpenOrderAsync(int cafeTableId);
         Task<CafeTable?> GetTableAsync(int id);
         Task<Product?> GetProductAsync(int id);
-        Task<CafeSettings?> GetSettingsAsync();
+        Task<CafeSettingsEntity?> GetSettingsAsync();
 
         Task AddOrderAsync(CafeOrder order);
         void RemoveItem(OrderItem item);

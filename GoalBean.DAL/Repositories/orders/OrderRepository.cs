@@ -4,6 +4,7 @@ using GoalBean.DAL.Enums;
 using GoalBean.DAL.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using CafeSettingsEntity = GoalBean.DAL.Models.CafeSettings;
 
 namespace GoalBean.DAL.Repositories.Orders
 {
@@ -67,7 +68,7 @@ namespace GoalBean.DAL.Repositories.Orders
                 .FirstOrDefaultAsync(p => p.ProductId == id);
         }
 
-        public async Task<CafeSettings?> GetSettingsAsync()
+        public async Task<CafeSettingsEntity?> GetSettingsAsync()
         {
             return await _context.CafeSettings
                 .AsNoTracking()
