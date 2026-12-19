@@ -15,4 +15,6 @@ public class OrderItem
     public int Quantity { get; set; }
 
     public decimal UnitPriceUSD { get; set; }
+
+    public string ProductNameSnapshot { get; set; } = string.Empty;
 }

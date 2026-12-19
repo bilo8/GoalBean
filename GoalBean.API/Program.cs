@@ -22,6 +22,14 @@ using GoalBean.BLL.Services.Products;
 using GoalBean.DAL.Repositories.CafeTables;
 using GoalBean.BLL.Interfaces.CafeTables;
 using GoalBean.BLL.Services.CafeTables;
+using GoalBean.DAL.Repositories.Orders;
+using GoalBean.BLL.Interfaces.Orders;
+using GoalBean.BLL.Services.Orders;
+using GoalBean.DAL.Repositories.Orders;
+using GoalBean.DAL.Repositories.Payments;
+using GoalBean.BLL.Interfaces.Payments;
+using GoalBean.BLL.Services.Payments;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -90,6 +98,15 @@ builder.Services.AddScoped<
 
 builder.Services.AddScoped<
     ICafeTableService, CafeTableService>();
+
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<IOrderService, OrderService>();
+
+builder.Services.AddScoped<
+    IPaymentRepository, PaymentRepository>();
+
+builder.Services.AddScoped<
+    IPaymentService, PaymentService>();
 
 builder.Services.AddAntiforgery(options =>
 {

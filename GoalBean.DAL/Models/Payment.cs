@@ -15,6 +15,7 @@ public class Payment
     public Currency Currency { get; set; }
 
     public decimal Amount { get; set; }
+    public decimal AmountReceived { get; set; }
 
     public string? ReferenceNumber { get; set; }
 

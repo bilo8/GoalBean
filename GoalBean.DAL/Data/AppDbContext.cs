@@ -102,6 +102,10 @@ namespace GoalBean.DAL.Data
                 .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Payment>()
+                .Property(p => p.AmountReceived)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<Payment>()
                 .HasOne(p => p.ReceivedByUser)
                 .WithMany()
                 .HasForeignKey(p => p.ReceivedByUserId)
@@ -131,6 +135,11 @@ namespace GoalBean.DAL.Data
             modelBuilder.Entity<CafeSettings>()
                 .Property(s => s.ExchangeRate)
                 .HasPrecision(18, 2);
+
+            modelBuilder.Entity<OrderItem>()
+                .Property(i => i.ProductNameSnapshot)
+                .HasMaxLength(100)
+                .IsRequired();
         }
     }
 }
