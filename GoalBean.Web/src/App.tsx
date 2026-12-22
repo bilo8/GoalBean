@@ -9,6 +9,7 @@ import ModulePage from "./pages/ModulePage";
 import ProductsPage from "./pages/ProductsPage";
 import CategoriesPage from "./pages/CategoriesPage";
 import TablesPage from "./pages/TablesPage";
+import OrdersPage from "./pages/OrdersPage";
 
 export default function App() {
   const [user, setUser] = useState<AuthUser | null>(null);
@@ -73,6 +74,10 @@ export default function App() {
           element={
             <TablesPage isAdmin={user.roles.includes("Admin")} />
           }
+        />
+        <Route
+          path="workspace/orders"
+          element={<OrdersPage />}
         />
         <Route index element={<DashboardPage user={user} />} />
 
