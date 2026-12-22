@@ -1,0 +1,99 @@
+.categories-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.category-search,
+.category-dialog input {
+  padding: 12px;
+  border: 1px solid #624632;
+  border-radius: 9px;
+  background: #251b15;
+  color: #f8f0e5;
+  font: inherit;
+}
+
+.category-search {
+  width: min(100%, 380px);
+  margin: 24px 0;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.category-card,
+.category-dialog {
+  padding: 22px;
+  border: 1px solid #493629;
+  border-radius: 16px;
+  background: #251b15;
+}
+
+.category-label {
+  color: #c5ad98;
+  font-size: 13px;
+}
+
+.category-card h3 {
+  color: #e6b66d;
+  margin: 12px 0;
+}
+
+.category-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.category-primary,
+.category-delete-button {
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.category-primary {
+  background: #e6b66d;
+  color: #21160e;
+}
+
+.category-delete-button {
+  background: #492425;
+  color: #ffaaaa;
+}
+
+.category-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #0009;
+}
+
+.category-dialog {
+  width: min(100%, 420px);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.category-dialog input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.category-dialog [role="alert"] {
+  color: #ffaaaa;
+}
